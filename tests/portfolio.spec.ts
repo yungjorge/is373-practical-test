@@ -171,8 +171,9 @@ test("professional navigation leads to real summaries and separates course examp
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "JORGESANCHEZ.",
   );
-  await page.getByRole("link", { name: /01.*Freight Estimator API/ }).click();
-  await expect(page).toHaveURL(/\/work#freight-estimator$/);
+  await page.getByRole("link", { name: "Work", exact: true }).click();
+  await expect(page).toHaveURL(/\/work$/);
+  await page.locator("#freight-estimator").scrollIntoViewIfNeeded();
   await expect(page.locator("#freight-estimator")).toContainText(
     "Sole developer",
   );
@@ -187,9 +188,95 @@ test("professional navigation leads to real summaries and separates course examp
     }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Contact", exact: true }).click();
-  await expect(page.locator("#contact")).toContainText(
-    "Contact details will be available here soon.",
+  await expect(page.locator("#contact a").first()).toHaveAttribute(
+    "href",
+    "mailto:sanchezrjorge0223@gmail.com",
+  );
+  await expect(page.locator("#contact a").nth(1)).toHaveAttribute(
+    "href",
+    "tel:+19739083972",
   );
   await page.getByRole("link", { name: /IS373 field guide/ }).click();
   await expect(page).toHaveURL(/\/learn$/);
+});
+
+test("About reflects the current role, in-progress delivery, and resume credentials", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  const current = page.getByRole("region", {
+    name: "Business Systems Analyst",
+    exact: true,
+  });
+  await expect(current).toContainText("Services for the Underserved (S:US)");
+  await expect(current).toContainText("September 2026 — present");
+  await expect(current).toContainText(
+    "In development · Launch target: January 2, 2027",
+  );
+  await expect(current).toContainText("Workflow Core");
+  await expect(current).toContainText(
+    "Current work includes Dataverse-level access controls",
+  );
+  await expect(page.locator(".biography-copy")).not.toContainText(
+    "transitioning",
+  );
+  await expect(
+    page.getByRole("region", { name: "Education", exact: true }),
+  ).toContainText("In progress");
+  await expect(
+    page.getByRole("region", { name: "Certifications", exact: true }),
+  ).toContainText("PL-900");
+  await page.getByRole("link", { name: "Skills", exact: true }).click();
+  await expect(page.locator(".skills-grid section")).toHaveCount(6);
+  await expect(page.locator("#skills")).toContainText("C# / Azure Functions");
+  await expect(page.locator("#skills")).toContainText(
+    "Solution ALM / Managed environments",
+  );
+});
+
+test("live work has the requested order, real previews, and public destinations", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const feature = page.getByRole("region", { name: /Ancient wisdom/ });
+  await expect(feature).toContainText("A RAG system that shows its sources.");
+  await expect(
+    feature.getByRole("link", { name: /Explore Stoic Companion/ }),
+  ).toHaveAttribute("href", "https://stoic-companion-jet.vercel.app/");
+  await page.getByRole("link", { name: "Inside the project ↗" }).click();
+  await expect(page).toHaveURL(/\/work#stoic-companion$/);
+  await expect(page.locator(".live-project h2")).toHaveText([
+    "Stoic Companion",
+    "USA Doors & Windows",
+    "ResumeButler",
+    "CRT Pomodoro",
+    "Infinite Affinity Board",
+  ]);
+  await expect(page.locator("#resumebutler")).toHaveCount(1);
+  for (const article of await page.locator(".live-project").all()) {
+    await article.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        article
+          .locator("img")
+          .evaluate(
+            (image: HTMLImageElement) =>
+              image.complete && image.naturalWidth > 0,
+          ),
+      )
+      .toBe(true);
+    await expect(article.locator(".project-stack li").first()).toBeVisible();
+  }
+  await expect(
+    page.locator("#crt-pomodoro .project-actions a").first(),
+  ).toHaveAttribute("href", "https://crt-pomodoro.vercel.app/");
+  await expect(page.locator("#stoic-companion")).toContainText("GPT-4.1-mini");
+  await expect(page.locator(".project-record h2")).toHaveText([
+    "Freight Estimator API",
+    "ProdTrack",
+    "Printing from CRM",
+  ]);
+  await expect(
+    page.getByRole("heading", { name: "Starter teaching examples" }),
+  ).toBeVisible();
 });

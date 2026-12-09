@@ -12,10 +12,12 @@ This is the discovery phase of a CMS course. The working app is a local-content 
 
 | Location | Responsibility |
 | --- | --- |
-| `src/content/portfolio.ts` | Profile, verified professional summaries, skill groups, and separate sample project records |
-| `src/app/page.tsx` | Personal editorial homepage, professional work links, and skills anchor |
-| `src/app/about/page.tsx` | About presentation and optional email link |
-| `src/app/work/page.tsx` | Professional summaries at project anchors, with a separate teaching-example archive |
+| `src/content/portfolio.ts` | Profile, five ordered live projects, featured project, internal work summaries, skill groups, and separate sample records |
+| `src/app/page.tsx` | Compact personal introduction, prominent Stoic Companion feature, live project links, and skills anchor |
+| `src/app/about/page.tsx` | Biography, current S:US role and contributions, earlier experience, education, and certifications |
+| `src/app/work/page.tsx` | Five live projects with screenshots and stack details, then internal summaries and the teaching-example archive |
+| `src/components/project-preview.tsx` | Linked screenshot, browser-style frame, caption, and accessible new-tab label |
+| `public/projects/`, `docs/portfolio-project-sources.md` | Actual preview screenshots and verified source/provenance notes |
 | `src/app/work/[slug]/page.tsx` | Case-study template generated from project data |
 | `src/app/layout.tsx` | Personal metadata, shared shell, contact anchor, course-resource footer, initial theme script |
 | `src/components/header.tsx` | Brand and navigation |
@@ -38,6 +40,11 @@ Personalization currently spans several files: changing the profile name does no
 
 ## Practical deployment handoff
 
+The current portfolio host is Vercel:
+https://jorge-sanchez-portfolio-one.vercel.app. See [Vercel deployment](vercel-deployment.md)
+for the project settings and redeployment commands. The DigitalOcean/nip.io
+details below are historical course evidence, not the current portfolio link.
+
 The public practical repository is https://github.com/yungjorge/is373-practical-test.
 Production uses https://104-248-208-29.nip.io and QA uses
 https://qa.104-248-208-29.nip.io on the same Ubuntu server, accessed as jorge.
@@ -50,6 +57,31 @@ the unchanged QA container ID during production deployment. Main's evidence-only
 commits do not redeploy application images. See docs/cicd-deployment.md.
 
 ## Personal redesign handoff
+
+Production publication is now complete: on December 9, after local review, the
+student requested deployment of the showcase and resume updates. The current
+Vercel portfolio contains both iterations. See [deployment verification](vercel-deployment.md).
+The local-only statements in earlier handoffs below describe their review stage.
+
+The latest resume update expands About with the student's current S:US Business
+Systems Analyst role (September 2026 onward), Position Management and Workflow
+Core contributions, earlier roles, education, and certifications. The supplied
+current-job write-up supersedes the older resume's employment status. Position
+Management is in development with a January 2, 2027 target; Dataverse-level access
+work remains ongoing. `currentRole`, `earlierExperience`, `education`, and
+`certifications` in `portfolio.ts` own the new content. Six skill groups use a
+three-column desktop/two-column mobile layout. The shared footer now has the
+resume's email, telephone, and city through `portfolio`. No downloadable resume
+or raw employer document was added. These changes remain local at port 3005.
+
+The December 9 local iteration adds an above-the-fold Stoic Companion feature and
+the five live projects in the student's requested order. ResumeButler moves into
+the live list once; the other three professional records remain below it on Work.
+Project anchors, themes, local content, Docker, and teaching routes remain.
+The obsolete homepage QA-test marker is removed. See
+[project sources](portfolio-project-sources.md) for stack evidence, demo limits,
+and screenshot provenance. These changes are for local review and have not been
+published to Vercel. The redesign notes below describe the earlier baseline.
 
 The approved personal redesign uses Systems as the initial theme, with stone, orange, and dark green semantic tokens in `globals.css`. Base, Brutalist, Swiss, and Punk remain selectable; a saved browser preference still overrides the default. The professional navigation links to Work, About, homepage Skills, and the shared Contact section. Field guide and studio remain accessible through the footer.
 

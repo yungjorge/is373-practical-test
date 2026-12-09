@@ -1,9 +1,12 @@
-Production: https://104-248-208-29.nip.io
-QA: https://qa.104-248-208-29.nip.io
+Portfolio: https://jorge-sanchez-portfolio-one.vercel.app
+
+Vercel is the current portfolio host. See [Vercel deployment](docs/vercel-deployment.md).
+For the local project showcase, see [project sources and screenshot provenance](docs/portfolio-project-sources.md).
+The old nip.io addresses are retired as portfolio entry points; the course deployment evidence below is historical.
 
 # IS373 — Your professional home on the web
 
-## HTTPS QA and production deployment
+## Historical HTTPS QA and production deployment
 
 Use [the practical deployment guide](docs/cicd-deployment.md) for exact Ubuntu
 24.04 account, Docker, SSH, DNS, GitHub secrets, and promotion commands.

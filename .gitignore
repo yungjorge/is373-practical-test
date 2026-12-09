@@ -9,6 +9,7 @@ next-env.d.ts
 .DS_Store
 *.log
 .sites-runtime/
+.vercel/
 
 # Browser test artifacts
 playwright-report/

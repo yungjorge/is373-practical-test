@@ -1,53 +1,82 @@
 import Link from "next/link";
 import {
   portfolio,
-  professionalProjects,
+  liveProjects,
+  featuredProject,
   skillGroups,
 } from "@/content/portfolio";
 import { Button } from "@/components/ui/button";
+import { ProjectPreview } from "@/components/project-preview";
 export default function Home() {
   return (
     <>
-      <section className="editorial-hero" aria-labelledby="home-title">
-        <p className="technical-label">Deployment Status: QA Test</p>
+      <section
+        className="editorial-hero portfolio-opening"
+        aria-labelledby="home-title"
+      >
         <div className="folio-line">
           <span>Independent thinking. Connected systems.</span>
           <span>Portfolio / 2026</span>
         </div>
-        <h1 id="home-title" className="name-display">
-          JORGE
-          <span>
-            SANCHEZ<span className="name-period">.</span>
-          </span>
-        </h1>
-        <div className="hero-bottom">
-          <div className="hero-position">
-            <p className="technical-label">01 / Analysis into action</p>
-            <h2>
-              BUSINESS SYSTEMS ANALYST
-              <br />
-              <span>+ SYSTEMS BUILDER</span>
-            </h2>
-          </div>
-          <div className="hero-statement">
+        <div className="opening-identity">
+          <h1 id="home-title" className="name-display">
+            JORGE
+            <span>
+              SANCHEZ<span className="name-period">.</span>
+            </span>
+          </h1>
+          <div className="opening-copy">
+            <p className="technical-label">
+              Business Systems Analyst + Systems Builder
+            </p>
             <p>{portfolio.intro}</p>
-            <div className="button-row">
-              <Button asChild>
-                <Link href="/work">
-                  View selected work <span aria-hidden="true">↗</span>
-                </Link>
-              </Button>
-              <Link className="text-link" href="/about">
-                About Jorge ↗
-              </Link>
-            </div>
-          </div>
-          <div className="system-mark" aria-hidden="true">
-            <span className="mark-orbit" />
-            <span className="mark-core" />
-            <span className="mark-label">INPUT → SYSTEM → OUTPUT</span>
+            <Link className="text-link" href="/about">
+              About Jorge ↗
+            </Link>
           </div>
         </div>
+        <section className="featured-project" aria-labelledby="featured-title">
+          <div className="featured-copy">
+            <p className="technical-label">
+              <span className="feature-indicator" aria-hidden="true" /> 01 /
+              Featured build · Stoic Companion
+            </p>
+            <h2 id="featured-title">
+              Ancient wisdom.
+              <br />
+              <span>Modern retrieval.</span>
+            </h2>
+            <p className="feature-lead">A RAG system that shows its sources.</p>
+            <p>
+              Everyday questions, grounded in Stoic texts. A full-stack
+              reflection app built around traceable passages, vector search, and
+              a clear line between quotation and AI interpretation.
+            </p>
+            <div className="feature-stack">
+              Next.js <span> / </span> FastAPI <span> / </span> Qdrant{" "}
+              <span> / </span> OpenAI
+            </div>
+            <div className="button-row">
+              <Button asChild>
+                <a
+                  href={featuredProject.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Explore Stoic Companion <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (new tab)</span>
+                </a>
+              </Button>
+              <Link className="text-link" href="/work#stoic-companion">
+                Inside the project ↗
+              </Link>
+            </div>
+            <p className="feature-demo-note">
+              Live guest demo · OpenAI-powered, source-grounded reflections.
+            </p>
+          </div>
+          <ProjectPreview project={featuredProject} preload />
+        </section>
       </section>
       <div className="discipline-strip" aria-label="Areas of work">
         {["Business", "Systems", "Automation", "Development"].map((item, i) => (
@@ -62,16 +91,16 @@ export default function Home() {
         <div className="editorial-heading">
           <p className="technical-label">02 / Selected work</p>
           <h2 id="work-title">
-            The problem.
+            Built to be used.
             <br />
-            <span className="muted-title">The system behind it.</span>
+            <span className="muted-title">Ready to explore.</span>
           </h2>
           <Link className="text-link" href="/work">
-            Explore project summaries ↗
+            View all work ↗
           </Link>
         </div>
         <div className="selected-work">
-          {professionalProjects.map((project, i) => (
+          {liveProjects.map((project, i) => (
             <Link
               className="work-row"
               href={`/work#${project.slug}`}
@@ -84,8 +113,8 @@ export default function Home() {
                 <p className="work-summary">{project.summary}</p>
               </div>
               <div className="work-row-meta">
-                <p>{project.technology}</p>
-                <span>{project.label}</span>
+                <p>{project.stack.slice(0, 3).join(" / ")}</p>
+                <span>Open project details</span>
               </div>
               <span className="row-arrow" aria-hidden="true">
                 ↗
@@ -94,8 +123,9 @@ export default function Home() {
           ))}
         </div>
         <p className="evidence-note">
-          Project summaries from my own work. Detailed case studies and
-          shareable artifacts are being prepared.
+          Live applications, independent builds, and a business website. Explore
+          the demos and the decisions behind them. Internal business systems
+          work is documented on the Work page.
         </p>
       </section>
       <section

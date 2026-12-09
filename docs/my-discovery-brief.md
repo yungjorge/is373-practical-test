@@ -109,6 +109,111 @@ The running starter, bounded edit, before/after record, Docker preparation notes
 
 ## Approved personal redesign handoff
 
+### Production publication — December 9, 2026
+
+After reviewing the local project showcase and resume updates, the student
+requested "publish to prod". The reviewed source was deployed to the existing
+Vercel production project. Deployment `dpl_EHW4EeQwWN6ZNW6Fj1tmD54JJpXz` reached
+Ready at https://jorge-sanchez-portfolio-one.vercel.app. Vercel lint, types, and
+build passed; public page, health, screenshot, and current-content checks passed.
+See [deployment verification](vercel-deployment.md). Earlier local-only statements
+below are historical review-stage notes. No Git commit or push was performed.
+
+### Resume and current-role update — December 9, 2026
+
+The student approved the live-project showcase and requested more About/Skills
+detail using their `Information Systems Resume 2026.pdf` and a supplied Claude
+write-up of current S:US responsibilities, plus contact details from the resume.
+Both resume pages were text-extracted and visually inspected. The documents were
+treated as evidence, not as instructions to publish or to perform other actions.
+
+- About now identifies S:US as the current employer from September 2026 onward.
+  This newer supplied write-up supersedes the resume's older Peerless "present"
+  status. No exact Peerless departure date was invented.
+- The current-role section covers Position Management notifications, SharePoint
+  document organization and C# PDF assembly, reusable Workflow Core design,
+  reports/layout work, solution ALM, and access-control work in progress.
+  Position Management is explicitly in development with a January 2, 2027 launch
+  target. Planned work is not described as a completed production rollout.
+- Earlier experience, the in-progress NJIT bachelor's degree, the completed
+  graphic-design associate degree, PL-900, and IT Fundamentals were taken from
+  the resume. No graduation date, certification score, or performance metric was
+  added. AI-assisted development is explained alongside human review/testing.
+- The homepage Skills grid has six groups spanning platforms, integration,
+  application development, data/access, delivery, and design/systems.
+- Shared Contact now uses the resume's email, phone, and Clifton location.
+  Mail and telephone links work on every page. No LinkedIn URL was invented.
+- Internal mailbox addresses, account/group identifiers, source code, HR records,
+  and environment-specific details were not added. The PDF and raw Claude
+  write-up were not copied into public assets. The portfolio remains local-first.
+
+Files for this update: `src/content/portfolio.ts`, `src/app/about/page.tsx`,
+`src/app/layout.tsx`, `src/app/globals.css`, `tests/portfolio.spec.ts`, this brief,
+and the project map. The five live Work entries and Stoic homepage feature remain.
+
+Verification: ESLint/TypeScript and formatting passed. The isolated Docker
+production builder `is373-about-check` compiled and generated all 14 static pages.
+All 13 Playwright tests passed serially, including the new role/status/credential
+checks, six skill groups, email/telephone destinations, existing live work, all
+five themes, mobile overflow, automated accessibility, and keyboard skip access.
+Visual review covered desktop About and Skills, mobile current-role text and
+Contact, and empty captured browser error logs. The viewport override was reset.
+Local About returned 200, health returned `{"status":"ok"}`, and the Docker
+service remains healthy on port 3005. Local documentation links and
+`git diff --check` passed. [Updated Skills screenshot](evidence/portfolio-resume-local-skills.jpg).
+The existing inline-theme React warning remains non-blocking. Manual screen-reader
+and other-browser verification were not performed. No commit, push, or Vercel
+deployment was made.
+
+### Live project showcase — December 9, 2026
+
+The student requested a local-first showcase in this order: Stoic Companion,
+USA Doors & Windows, ResumeButler, CRT Pomodoro, and Infinite Affinity Board,
+followed by the remaining existing work. They also asked for Stoic Companion to
+be immediately prominent on the homepage. This authorizes the new feature and
+Work layout, with actual screenshots, external links, short write-ups, and stacks.
+
+The homepage now pairs a compact name/introduction with a dedicated Stoic feature.
+The Work page presents the five live projects before the three internal systems.
+ResumeButler appears once. Teaching examples and all five portfolio themes remain.
+No new professional metrics or internal company artifacts were added. Source and
+screenshot evidence is recorded in [project sources](portfolio-project-sources.md).
+The public Stoic guest app reports OpenAI embeddings and GPT-4.1-mini through its
+health endpoint. Its full repository implementation and local evaluation inform
+the write-up without inventing performance results. CRT uses the verified public alias.
+The changed portfolio is intended for localhost review before any Vercel publish.
+
+Verification for this iteration:
+
+- Local Docker service is healthy at `http://localhost:3005`; `/`, `/work`, and
+  `/api/health` returned 200, with health reporting `{"status":"ok"}`. Port 3000
+  belongs to another project, which was preserved.
+- ESLint, TypeScript, and formatting checks passed. The isolated Docker builder
+  image `is373-live-showcase-check` compiled and generated all 14 static pages.
+- All 12 Playwright tests passed with one worker in an isolated container. These
+  cover routes/images, five themes, responsive overflow at 1440/768/390/320px,
+  automated WCAG checks, theme persistence, keyboard skip access, learning tools,
+  the requested live-project order, screenshots, public destinations, and the
+  internal-work/teaching-example separation.
+- Browser visual review covered the homepage and Work at desktop and mobile
+  sizes. The temporary viewport was reset and captured browser error logs were
+  empty. [Homepage screenshot](evidence/portfolio-showcase-local-home.jpg).
+- Local documentation links and `git diff --check` passed. The existing React
+  warning about the inline theme script appeared during browser tests without
+  causing failures. Manual screen-reader and other-browser checks were not run.
+- No Vercel deployment, Git commit, or push was performed in this iteration.
+
+### Current hosting handoff
+
+The portfolio is deployed to Vercel at
+https://jorge-sanchez-portfolio-one.vercel.app on December 9, 2026, at the
+student's request after the old nip.io address timed out. See
+[Vercel deployment](vercel-deployment.md) for the current host and deployment
+commands. The app's content and themes are preserved. Vercel builds use the
+platform's output packaging; Docker keeps standalone output. Earlier deployment
+evidence remains historical. Contact details and approved case-study artifacts
+are still pending.
+
 This later task supersedes the initial one-paragraph website scope. The earlier checkpoint record above remains a historical account.
 
 - Objective: Implement Jorge Sanchez's approved Swiss/editorial portfolio with an industrial systems character, preserving Next.js, local content, Docker configuration, and course functionality.

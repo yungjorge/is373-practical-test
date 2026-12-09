@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { professionalProjects, projects } from "@/content/portfolio";
+import {
+  liveProjects,
+  professionalProjects,
+  projects,
+} from "@/content/portfolio";
+import { ProjectPreview } from "@/components/project-preview";
 export const metadata = { title: "Work" };
 export default function Work() {
   return (
@@ -12,10 +17,74 @@ export default function Work() {
           Purposeful systems.
         </h1>
         <p>
-          Professional and independent project summaries. Supporting artifacts
-          are in preparation.
+          Five projects you can explore, from source-grounded AI to useful
+          everyday tools. Followed by the business systems behind my
+          professional work.
         </p>
       </div>
+      <div className="live-projects">
+        {liveProjects.map((project, i) => (
+          <article
+            className="live-project"
+            id={project.slug}
+            key={project.slug}
+            aria-labelledby={`${project.slug}-title`}
+          >
+            <ProjectPreview project={project} preload={i === 0} />
+            <div className="live-project-copy">
+              <p className="technical-label">
+                <span className="project-index">0{i + 1}</span>{" "}
+                {project.category}
+              </p>
+              <h2 id={`${project.slug}-title`}>{project.title}</h2>
+              <p className="live-project-summary">{project.summary}</p>
+              <p>{project.description}</p>
+              <p>{project.details}</p>
+              <ul
+                className="project-stack"
+                aria-label={`${project.title} technology stack`}
+              >
+                {project.stack.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div className="project-actions">
+                <a
+                  className="text-link"
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {project.action} ↗<span className="sr-only"> (new tab)</span>
+                </a>
+                {project.repository && (
+                  <a
+                    className="text-link source-link"
+                    href={project.repository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Source on GitHub ↗
+                    <span className="sr-only"> (new tab)</span>
+                  </a>
+                )}
+              </div>
+              <p className="evidence-note">{project.note}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <section
+        aria-labelledby="internal-work-title"
+        className="internal-work-heading"
+      >
+        <p className="technical-label">06—08 / Business systems</p>
+        <h2 id="internal-work-title">The work behind the workflow.</h2>
+        <p>
+          Internal systems, integrations, and automation. Public summaries with
+          clear boundaries around company-owned work.
+        </p>
+      </section>
       <div className="project-records">
         {professionalProjects.map((project, i) => (
           <article
@@ -24,7 +93,9 @@ export default function Work() {
             key={project.slug}
           >
             <div className="record-heading">
-              <span className="work-number">0{i + 1}</span>
+              <span className="work-number">
+                0{i + liveProjects.length + 1}
+              </span>
               <div>
                 <p className="technical-label">{project.category}</p>
                 <h2>{project.title}</h2>

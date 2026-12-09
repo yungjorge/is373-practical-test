@@ -1,12 +1,146 @@
-// Professional summaries use owner-supplied facts. The projects array below remains teaching examples.
+// Live projects are verified against their UI, source, and deployment records.
+// Internal summaries use owner-supplied facts; projects below remain teaching examples.
 export const portfolio = {
   name: "Jorge Sanchez",
   role: "Business Systems Analyst + Systems Builder",
   intro:
     "I turn manual and disconnected business processes into practical systems, automations, applications, and integrations.",
-  email: "", // Add your real address to enable the contact link.
+  email: "sanchezrjorge0223@gmail.com",
+  phone: "(973) 908-3972",
+  phoneHref: "+19739083972",
+  location: "Clifton, New Jersey",
   github: "",
 };
+
+export const liveProjects = [
+  {
+    slug: "stoic-companion",
+    title: "Stoic Companion",
+    category: "AI / Retrieval-augmented generation",
+    summary: "Ancient wisdom. A system that shows its sources.",
+    description:
+      "A philosophical reflection app that connects everyday questions with Marcus Aurelius, Epictetus, and Seneca. The RAG pipeline retrieves passages from a curated corpus, checks quotations against their source text, and separates generated interpretation from evidence.",
+    details:
+      "Built with a FastAPI backend, PostgreSQL source records, Qdrant vector search, and a Next.js interface. The repository includes OpenAI embeddings and generation, a retrieval evaluation harness, and Docker Compose infrastructure.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Python / FastAPI",
+      "PostgreSQL",
+      "Qdrant",
+      "OpenAI",
+      "Docker",
+    ],
+    url: "https://stoic-companion-jet.vercel.app/",
+    repository: "https://github.com/yungjorge/stoic-companion",
+    image: "/projects/stoic-companion.jpg",
+    imageAlt:
+      "Stoic Companion reflection interface with suggested prompts and philosopher filters",
+    previewLabel: "Public demo · reflection interface",
+    note: "The live guest demo reports OpenAI embeddings and GPT-4.1-mini generation. Quotations remain linked to their source passages; generated prose is interpretation.",
+    action: "Explore the demo",
+  },
+  {
+    slug: "usa-doors-windows",
+    title: "USA Doors & Windows",
+    category: "Web development / Local business",
+    summary: "A clearer path from browsing to a project estimate.",
+    description:
+      "A public website for a Clifton, New Jersey renovation and carpentry business. Service pages, a project gallery, and prominent estimate requests help homeowners understand the work and take the next step.",
+    details:
+      "A React site built with Vite and hosted on Vercel, bringing service information, completed-project photography, and contact paths into one responsive experience.",
+    stack: ["React", "Vite", "Vercel"],
+    url: "https://www.usadoorsandwindows.com/",
+    repository: "",
+    image: "/projects/usa-doors-windows.jpg",
+    imageAlt:
+      "USA Doors and Windows homepage with renovation photography and an estimate request",
+    previewLabel: "Live website · homepage",
+    note: "Service information, project photography, and a direct path to requesting an estimate for a North Jersey business.",
+    action: "Visit the website",
+  },
+  {
+    slug: "resumebutler",
+    title: "ResumeButler",
+    category: "Independent / AI application",
+    summary: "A resume tailored to the opportunity.",
+    description:
+      "An AI-assisted resume tailoring application. Upload a resume and add a job description, review section-by-section suggestions and changes, then edit and export the result as PDF or DOCX.",
+    details:
+      "Built independently as solo founder and developer, with Next.js, TypeScript, Claude, Prisma, and PostgreSQL. The interface connects document handling, AI suggestions, editing, and export into a complete workflow.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Claude API",
+      "Prisma",
+      "PostgreSQL",
+      "Vercel",
+    ],
+    url: "https://www.resumebutler.io/",
+    repository: "",
+    image: "/projects/resumebutler.jpg",
+    imageAlt:
+      "ResumeButler landing page introducing its resume tailoring workflow",
+    previewLabel: "Live application · landing page",
+    note: "Solo founder and developer, connecting document handling, AI assistance, editing, and export in one application.",
+    action: "Visit ResumeButler",
+  },
+  {
+    slug: "crt-pomodoro",
+    title: "CRT Pomodoro",
+    category: "Creative development / Productivity",
+    summary: "A little retro character. A little more focus.",
+    description:
+      "A Pomodoro timer with a CRT-inspired interface, pixel mascots, and seven visual themes. Adjustable focus and break sessions, audio cues, and saved preferences make a familiar utility feel personal.",
+    details:
+      "A client-side Next.js and React application with TypeScript, Tailwind CSS, browser audio, and localStorage persistence. Timer phases and visual themes share one focused interaction model.",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Web Audio",
+      "localStorage",
+    ],
+    url: "https://crt-pomodoro.vercel.app/",
+    repository: "https://github.com/yungjorge/crt-pomodoro",
+    image: "/projects/crt-pomodoro.jpg",
+    imageAlt:
+      "CRT Pomodoro timer showing a 25-minute focus session in a green retro interface",
+    previewLabel: "Live application · CRT theme",
+    note: "Seven visual themes, adjustable sessions, and preferences that persist locally between visits.",
+    action: "Try the timer",
+  },
+  {
+    slug: "infinite-affinity-board",
+    title: "Infinite Affinity Board",
+    category: "Interactive tools / Visual thinking",
+    summary: "Room for ideas. Space to find the patterns.",
+    description:
+      "An infinite canvas for organizing sticky notes into meaningful groups. Pan and zoom, select and group notes, undo changes, and move from scattered thoughts to a clearer picture.",
+    details:
+      "A local-first Next.js application with TypeScript and Tailwind CSS. Boards persist in the browser, with JSON import/export and shareable links that encode the board state. No account is required.",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "localStorage",
+      "Vercel",
+    ],
+    url: "https://infinite-affinity-board.vercel.app/",
+    repository: "https://github.com/yungjorge/infinite-affinity-board",
+    image: "/projects/infinite-affinity-board.jpg",
+    imageAlt:
+      "Infinite Affinity Board canvas with three example sticky notes arranged across a dotted grid",
+    previewLabel: "Live application · sample board",
+    note: "Preview uses demonstration notes created for this portfolio. Boards are stored locally in the visitor’s browser.",
+    action: "Open the board",
+  },
+];
+
+export const featuredProject = liveProjects[0];
 export const projects = [
   {
     slug: "campus-compass",
@@ -108,39 +242,139 @@ export const professionalProjects = [
     evidence:
       "Internal work. Shareable artifacts and the precise deployment scope are pending confirmation.",
   },
-  {
-    slug: "resumebutler",
-    title: "ResumeButler",
-    category: "Independent / Application development",
-    summary: "An independent application for AI-assisted resume tailoring.",
-    technology: "Next.js / TypeScript / AI integration",
-    label: "Live independent project",
-    problem: "Tailoring a resume to a particular opportunity.",
-    system:
-      "An AI resume tailoring SaaS built with Next.js, TypeScript, Tailwind, Neon Postgres, Prisma, NextAuth, Claude API, Stripe sandbox, Sentry, PostHog, Resend, and Vercel.",
-    role: "Solo founder and developer.",
-    status:
-      "Live application. Stripe is in sandbox mode. No users, revenue, or adoption metrics are claimed.",
-    evidence:
-      "Public demo destination and screenshots have not yet been supplied for this portfolio.",
-  },
 ];
 
 export const skillGroups = [
   {
-    title: "Business systems",
-    items: ["Power Apps", "Dynamics 365", "Dataverse", "Copilot Studio"],
+    title: "Business platforms",
+    items: [
+      "Power Apps / Power Fx",
+      "Power Automate",
+      "Dynamics 365 / Dataverse",
+      "Copilot Studio",
+      "Business Central",
+    ],
   },
   {
-    title: "Automation",
-    items: ["Power Automate", "Python scripting", "Process workflows"],
+    title: "Automation & integration",
+    items: [
+      "Event-driven approval flows",
+      "SharePoint document workflows",
+      "REST APIs / OAuth",
+      "CRM / ERP integration",
+    ],
   },
   {
-    title: "Development",
-    items: ["PHP", "React / Next.js", "TypeScript", "Git / GitHub"],
+    title: "Application development",
+    items: [
+      "C# / Azure Functions",
+      "Python / PHP",
+      "React / Next.js",
+      "TypeScript",
+    ],
   },
   {
-    title: "Data & integration",
-    items: ["MySQL", "REST APIs / OAuth", "Power BI / DAX"],
+    title: "Data & access",
+    items: [
+      "Dataverse data modeling",
+      "Security roles / Row-level access",
+      "Entra security groups",
+      "MySQL",
+      "Power BI / DAX",
+    ],
+  },
+  {
+    title: "Delivery & collaboration",
+    items: [
+      "Stakeholder requirements",
+      "Solution ALM / Managed environments",
+      "Jira / Git / GitHub",
+      "AI-assisted development",
+    ],
+  },
+  {
+    title: "Design & systems",
+    items: [
+      "Responsive app layouts",
+      "Adobe Creative Suite",
+      "Ubuntu / Docker",
+      "Technical troubleshooting",
+    ],
+  },
+];
+
+export const currentRole = {
+  title: "Business Systems Analyst",
+  organization: "Services for the Underserved (S:US)",
+  period: "September 2026 — present",
+  status:
+    "Position Management · In development · Launch target: January 2, 2027",
+  introduction:
+    "I help move approval workflows from a legacy platform into the Microsoft ecosystem. My work connects Power Apps, Power Automate, Dataverse, SharePoint, and Azure: turning business requirements into applications, document workflows, and a reusable foundation for future approvals.",
+  project:
+    "A major focus is Position Management, an approval workflow for new and changed job positions. I contribute across notifications, supporting documents, the canvas app, and the platform that brings those pieces together.",
+  contributions: [
+    {
+      title: "One place for notifications",
+      description:
+        "I built an event-driven Power Automate flow for submission, progression, return, rejection, cancellation, and completion. A shared set of templates keeps confirmations and next-approver actions consistent.",
+    },
+    {
+      title: "Documents from request to packet",
+      description:
+        "I designed SharePoint folders for supporting documents and flows that generate a completion form. A C# Azure Function assembles the final PDF packet, keeping document processing within the Microsoft environment and preserving the original uploads.",
+    },
+    {
+      title: "A foundation for the next workflow",
+      description:
+        "I designed Workflow Core: shared Dataverse request and approval-step models that support individual and group approvers. A common request summary supports approval and request-management views across workflows, reducing the need for hard-coded role mappings.",
+    },
+    {
+      title: "Application delivery & access",
+      description:
+        "I work on reports and responsive canvas-app layouts, managed environments, and solution ALM. Current work includes Dataverse-level access controls and testing from a non-admin user's perspective as the solution moves toward launch.",
+    },
+  ],
+};
+
+export const earlierExperience = [
+  {
+    organization: "Peerless Umbrella",
+    title: "Information Systems, Power Platform & CRM",
+    description:
+      "Built production-floor apps, order-routing tools, CRM document workflows, shipping integrations, and a Copilot Studio order-processing agent. Worked with operations and production teams to scope practical solutions, maintain CRM processes, and support a business-system migration.",
+  },
+  {
+    organization: "Peerless Umbrella",
+    title: "Graphic Designer / Customer Service Specialist",
+    description:
+      "Prepared and checked print-ready artwork, supported Windows and Mac users, and connected design, customer service, and production. Finding repetitive tasks and building small fixes led to my move into information systems.",
+  },
+  {
+    organization: "Fidelity Industries",
+    title: "Customer Service / IT Support",
+    description:
+      "Combined customer-facing work with computer setup, software maintenance, and hands-on troubleshooting. Learned to translate between the people using a system and the technical work needed to support them.",
+  },
+];
+
+export const education = [
+  {
+    title: "B.S. Web and Information Systems",
+    institution: "New Jersey Institute of Technology",
+    detail: "2022 — present · In progress",
+  },
+  {
+    title: "A.A.S. Graphic Design",
+    institution: "Passaic County Community College",
+    detail: "2021",
+  },
+];
+
+export const certifications = [
+  { title: "Microsoft Power Platform Fundamentals", detail: "PL-900 · 2026" },
+  {
+    title: "IT Fundamentals Certificate",
+    detail: "Passaic County Community College · 2022",
   },
 ];

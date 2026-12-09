@@ -43,9 +43,15 @@ export default function RootLayout({
                 with a conversation.
               </h2>
               {portfolio.email ? (
-                <a className="text-link" href={`mailto:${portfolio.email}`}>
-                  {portfolio.email} ↗
-                </a>
+                <address className="contact-details">
+                  <a className="text-link" href={`mailto:${portfolio.email}`}>
+                    {portfolio.email} ↗
+                  </a>
+                  <a className="text-link" href={`tel:${portfolio.phoneHref}`}>
+                    {portfolio.phone}
+                  </a>
+                  <span>{portfolio.location}</span>
+                </address>
               ) : (
                 <p>Contact details will be available here soon.</p>
               )}
