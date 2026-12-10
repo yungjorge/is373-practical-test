@@ -4,6 +4,7 @@ const routes = [
   "/",
   "/about",
   "/work",
+  "/work/marketforge-ai",
   "/work/campus-compass",
   "/work/independent-press",
   "/work/everyday-objects",
@@ -14,10 +15,63 @@ const routes = [
   "/studio",
 ];
 
+test("MarketForge is discoverable and distinguishes live evidence from unfinished automation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: "Explore the MarketForge case study ↗" })
+    .click();
+  await expect(page).toHaveURL(/\/work\/marketforge-ai$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "MarketForge AI",
+  );
+  await expect(page.locator(".mf-status")).toHaveText(
+    "Live Pilot, Active Development",
+  );
+  await expect(
+    page.getByRole("img", {
+      name: "MarketForge AI architecture and human release checkpoints",
+    }),
+  ).toBeVisible();
+  await expect(page.locator(".mf-workflow > li")).toHaveCount(8);
+  await expect(page.locator(".mf-product-grid h3")).toHaveText([
+    "Christmas Cabin Shirt",
+    "Christmas Market Tote",
+    "Winter Village Mug",
+  ]);
+  for (const id of ["4637047338", "4637047478", "4637047604"]) {
+    await expect(
+      page.locator(
+        `.mf-product-grid a[href="https://www.etsy.com/listing/${id}"]`,
+      ),
+    ).toHaveCount(2);
+  }
+  await expect(page.locator("#contributions")).toContainText("Peter Balasis");
+  await expect(page.locator("#contributions")).toContainText("AI-assisted");
+  await expect(page.locator("#status")).toContainText(
+    "Verify a real customer order through delivery",
+  );
+  await expect(page.locator(".mf-boundary")).toContainText(
+    "are not verified live capabilities",
+  );
+  await expect(
+    page.getByRole("link", { name: /^Authenticated dashboard ↗/ }),
+  ).toHaveAttribute("href", "https://marketforge-159-223-171-193.sslip.io/");
+  await expect(page.locator('a[href*="is373-marketforge-ai"]')).toHaveCount(0);
+  await page
+    .getByRole("link", { name: "← Back to all work", exact: true })
+    .click();
+  await expect(
+    page.getByRole("region", { name: "MarketForge AI", exact: true }),
+  ).toBeVisible();
+});
+
 test("all pages and local illustrations load without browser errors", async ({
   page,
 }) => {
   const errors: string[] = [];
+  test.setTimeout(90_000);
   page.on("pageerror", (error) => errors.push(error.message));
   for (const route of routes) {
     const response = await page.goto(route);
@@ -115,6 +169,7 @@ for (const theme of ["systems", "brutalist", "base", "swiss", "punk"]) {
   test(`${theme}: responsive layout and accessible page controls`, async ({
     page,
   }) => {
+    test.setTimeout(120_000);
     await page.goto("/");
     await page.getByLabel("Color and design theme").selectOption(theme);
     for (const width of [1440, 768, 390, 320]) {
@@ -123,6 +178,7 @@ for (const theme of ["systems", "brutalist", "base", "swiss", "punk"]) {
         "/",
         "/about",
         "/work",
+        "/work/marketforge-ai",
         "/studio",
         "/learn/design-styles",
         "/learn/archetypes",
@@ -141,6 +197,7 @@ for (const theme of ["systems", "brutalist", "base", "swiss", "punk"]) {
       "/",
       "/about",
       "/work",
+      "/work/marketforge-ai",
       "/studio",
       "/learn/archetypes",
       "/learn/persuasion",

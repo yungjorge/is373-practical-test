@@ -7,6 +7,7 @@ import {
 } from "@/content/portfolio";
 import { Button } from "@/components/ui/button";
 import { ProjectPreview } from "@/components/project-preview";
+import { MarketforgeFeature } from "@/components/marketforge-feature";
 export default function Home() {
   return (
     <>
@@ -86,6 +87,9 @@ export default function Home() {
             <b aria-hidden="true">+</b>
           </span>
         ))}
+      </div>
+      <div className="portfolio-section mf-home-feature">
+        <MarketforgeFeature />
       </div>
       <section className="portfolio-section" aria-labelledby="work-title">
         <div className="editorial-heading">

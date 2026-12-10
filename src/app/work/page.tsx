@@ -5,6 +5,7 @@ import {
   projects,
 } from "@/content/portfolio";
 import { ProjectPreview } from "@/components/project-preview";
+import { MarketforgeFeature } from "@/components/marketforge-feature";
 export const metadata = { title: "Work" };
 export default function Work() {
   return (
@@ -17,11 +18,11 @@ export default function Work() {
           Purposeful systems.
         </h1>
         <p>
-          Five projects you can explore, from source-grounded AI to useful
-          everyday tools. Followed by the business systems behind my
-          professional work.
+          A featured commerce-platform case study, five projects you can
+          explore, and the business systems behind my professional work.
         </p>
       </div>
+      <MarketforgeFeature />
       <div className="live-projects">
         {liveProjects.map((project, i) => (
           <article
