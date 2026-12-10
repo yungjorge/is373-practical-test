@@ -226,7 +226,24 @@ This later task supersedes the initial one-paragraph website scope. The earlier 
 - Human requirements: Peer feedback remains pending. Review the design, supply approved supporting artifacts and contact destinations, and confirm deployment details before expanding project claims.
 - Next bounded task: Review the implemented design and choose a sanitized artifact for the first detailed case study. No commit or push was performed.
 
-### Redesign verification results
+### MarketForge handoff — December 10, 2026
+
+- Objective: publish a verified group-project case study with actual app captures
+  and supplier mockups, preserving the portfolio and earlier individual work.
+- Audience and action: hiring and business systems reviewers; inspect the
+  architecture, workflow, live listings, and attributed engineering decisions.
+- Implementation: static `/work/marketforge-ai`, shared Home/Work feature,
+  semantic theme styling, accessible diagram, local approved images, and
+  [sanitized evidence notes](marketforge-evidence.md).
+- Boundaries: MarketForge production is read-only in this task. No private code,
+  secrets, customer data, administrative release controls, fabricated sales,
+  independent production approval, or physical-quality certification is published.
+- Delivery and checks: see the dated verification entry in the evidence notes.
+- Next bounded work: physical sample inspection, real customer delivery, permitted
+  research validation, and operational recovery remain MarketForge milestones;
+  this portfolio publication does not complete them.
+
+### Earlier redesign verification (historical)
 
 - docker compose exec -T web npm run check: passed ESLint and TypeScript after the implementation and test changes.
 - docker compose exec -T web npm run format:check: passed. Prettier was applied only to the frontend/test files changed in this task.

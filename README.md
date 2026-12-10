@@ -120,6 +120,11 @@ After starting the app, explore `/work`, `/about`, `/studio`, and `/learn`. Supp
 
 ## Legacy public-IP HTTP exercise
 
+The [MarketForge AI case study](https://jorge-sanchez-portfolio-one.vercel.app/work/marketforge-ai)
+has [public evidence and image-provenance notes](docs/marketforge-evidence.md).
+It preserves the existing Stoic feature and portfolio project order while adding
+a separately attributed IS373 group project.
+
 For the practical's QA/production HTTPS requirements, use the new guide above.
 This older stack uses port 80 and must be stopped before starting the HTTPS stack.
 

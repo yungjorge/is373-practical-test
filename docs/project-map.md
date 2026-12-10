@@ -91,6 +91,18 @@ The layout and behavior changes are covered by `tests/portfolio.spec.ts`, includ
 
 ## Implementation conventions
 
+### MarketForge case study — December 10, 2026
+
+`/work/marketforge-ai` is a static public case study. `src/content/marketforge.ts`
+owns its verified stack, eight-stage workflow, live product links, and evidence
+captions. `marketforge-feature.tsx` appears on Home and Work without replacing
+the Stoic hero or changing the existing five-project order. The architecture
+component provides an accessible SVG and text description; its narrow-screen
+scroll region is keyboard reachable. Assets live in `public/projects/marketforge/`.
+The route uses existing theme tokens and has no external AI integration or new
+application backend. See [evidence notes](marketforge-evidence.md) for provenance,
+attribution, and the distinction between the live pilot and unfinished work.
+
 Read the installed Next.js guides before framework changes as required by AGENTS.md. Most pages are server-rendered components; interactive controls use small client components. Keep project slugs unique. Use semantic theme variables, meaningful image descriptions, and real evidence. Keep the neutral Base theme usable when adding overrides.
 
 Preserve existing user changes. Prefer small edits within the established structure over introducing a new framework. Update documentation when behavior changes. Commands and verification details are in [Development reference](development.md); browser test setup is in [Make this portfolio yours](portfolio-starter.md).
