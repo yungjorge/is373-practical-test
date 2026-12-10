@@ -107,3 +107,42 @@ not prove market demand. Direct Etsy OAuth, autonomous publication, and automati
 paid fulfillment are not live capabilities. Synthetic file handoff is development
 evidence; real customer delivery, physical samples, sales and demand, complete
 alerting, and operational recovery validation remain unverified.
+
+## Portfolio delivery verification — December 10, 2026
+
+- [Draft portfolio PR #1](https://github.com/yungjorge/is373-practical-test/pull/1),
+  branch `feat/marketforge-portfolio-case-study`. The draft is not merged.
+- Vercel deployment `dpl_6dWFxnuLJAD9bqUAxC6eWcZKN8ZL` reached Ready and was
+  aliased to the existing public portfolio.
+  [Deployment details](https://vercel.com/yungjorges-projects/jorge-sanchez-portfolio/6dWFxnuLJAD9bqUAxC6eWcZKN8ZL).
+- `docker compose exec -T web npm run check`: ESLint and TypeScript passed.
+- `docker compose exec -T web npm run format:check`: passed.
+- `docker build --target builder -t is373-marketforge-portfolio-check .`: passed,
+  including the new static case-study route.
+- In an isolated container, `npm run test:e2e -- --workers=1`: **14 passed** in
+  3.2 minutes. Coverage includes route/image loading, the new case study,
+  existing projects/About/contact, theme persistence, course controls, and skip
+  navigation. All five themes passed responsive overflow checks at 1440, 768,
+  390, and 320 pixels and axe checks including the new case study.
+- The initial run had one test locator mismatch and three 30-second timeouts.
+  The locator was aligned with the actual accessible link name; route/theme
+  sweeps received explicit time budgets. The complete corrected suite passed.
+  An existing non-blocking React inline-script warning appeared during theme
+  navigation; no production browser error was observed.
+- A separate fresh, unauthenticated Playwright Chromium context verified the
+  public homepage-to-case-study path, ten loaded images, eight workflow stages,
+  three products, section anchors, public GitHub evidence, desktop/mobile layouts,
+  zero case-study axe violations, no page errors, and health HTTP 200. GitHub
+  briefly returned 429 to one container request; normal-network inspection and
+  subsequent browser checks returned 200.
+- [Desktop screenshot](evidence/marketforge-production-desktop.jpg) and
+  [mobile screenshot](evidence/marketforge-production-mobile.jpg).
+- Relative Markdown file targets in changed documentation and `git diff --check`
+  passed. The original local Docker service remained healthy at port 3005.
+- [Individual record update](https://github.com/yungjorge/is373-individual-record/commit/8f7d1d5)
+  appends dated progress after successful publication. Original Plan-stage text,
+  Stoic Companion, and career/retrieval research were preserved.
+
+Manual screen-reader testing, other browser engines, and the planned independent
+new-reader usability study were not performed. The MarketForge operational
+milestones above remain outstanding; portfolio publication does not complete them.

@@ -31,6 +31,22 @@ Deployments currently use the CLI. The historical GitHub Actions workflow still
 targets the old DigitalOcean course stack; it does not publish to Vercel.
 No old server resources were deleted as part of this migration.
 
+## MarketForge publication — December 10, 2026
+
+The existing Vercel project published feature-branch snapshot `e08418a` as
+production deployment `dpl_6dWFxnuLJAD9bqUAxC6eWcZKN8ZL`. The public alias
+remains https://jorge-sanchez-portfolio-one.vercel.app. The new route is
+`/work/marketforge-ai`; no MarketForge server or other application was changed.
+The [draft PR](https://github.com/yungjorge/is373-practical-test/pull/1) stays open
+for review; deployment used the existing CLI workflow rather than a main merge.
+
+ESLint, TypeScript, formatting, Docker build, and all 14 local browser tests passed.
+A fresh unauthenticated production browser confirmed the case study, all ten
+images, desktop/mobile layouts, public evidence, zero case-study axe violations,
+no page errors, and health HTTP 200. See [detailed evidence](marketforge-evidence.md#portfolio-delivery-verification--december-10-2026)
+for screenshots, actual checks, initial test corrections, and remaining limits.
+Later commits on this branch add documentation and screenshots only.
+
 ## Verification on December 9, 2026
 
 ### Reviewed portfolio published to production

@@ -4,6 +4,11 @@ Vercel is the current portfolio host. See [Vercel deployment](docs/vercel-deploy
 For the local project showcase, see [project sources and screenshot provenance](docs/portfolio-project-sources.md).
 The old nip.io addresses are retired as portfolio entry points; the course deployment evidence below is historical.
 
+The [MarketForge AI case study](https://jorge-sanchez-portfolio-one.vercel.app/work/marketforge-ai)
+has [public evidence and image-provenance notes](docs/marketforge-evidence.md).
+It preserves the existing Stoic feature and portfolio project order while adding
+a separately attributed IS373 group project.
+
 # IS373 — Your professional home on the web
 
 ## Historical HTTPS QA and production deployment
@@ -120,10 +125,6 @@ After starting the app, explore `/work`, `/about`, `/studio`, and `/learn`. Supp
 
 ## Legacy public-IP HTTP exercise
 
-The [MarketForge AI case study](https://jorge-sanchez-portfolio-one.vercel.app/work/marketforge-ai)
-has [public evidence and image-provenance notes](docs/marketforge-evidence.md).
-It preserves the existing Stoic feature and portfolio project order while adding
-a separately attributed IS373 group project.
 
 For the practical's QA/production HTTPS requirements, use the new guide above.
 This older stack uses port 80 and must be stopped before starting the HTTPS stack.
